@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>StepStyle Shoes · Product page</title>
+        <!-- Font Awesome 5 for icons (search, star, cart) -->
+            <link rel="stylesheet"
+                href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+            <style>
+                /* ---------- GLOBAL RESET & TYPOGRAPHY ---------- */
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+
+                body {
+                    background-color: #ffffff;
+                    /* clean white background */
+                    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                    color: #1e1e1e;
+                    line-height: 1.5;
+                    padding: 0 1.5rem;
+                }
+
+                /* subtle typography improvements */
+                h1,
+                h2,
+                h3,
+                h4,
+                p {
+                    letter-spacing: -0.01em;
+                }
+
+                /* ---------- HEADER ---------- */
+                .header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 1.5rem;
+                    padding: 1.5rem 0 1rem;
+                    border-bottom: 1px solid #eaeaea;
+                    margin-bottom: 0.75rem;
+                }
+
+                .logo-area {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                }
+
+                .logo-icon {
+                    font-size: 2rem;
+                    color: #1e1e1e;
+                    background: #f3f3f3;
+                    width: 48px;
+                    height: 48px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 12px;
+                    transition: background 0.2s;
+                }
+
+                .logo-text {
+                    font-weight: 700;
+                    font-size: 1.6rem;
+                    letter-spacing: -0.02em;
+                    color: #111;
+                }
+
+                .logo-text span {
+                    font-weight: 300;
+                    color: #555;
+                }
+
+                /* navigation */
+                .nav-menu {
+                    display: flex;
+                    gap: 2rem;
+                    align-items: center;
+                    font-weight: 500;
+                    font-size: 0.95rem;
+                }
+
+                .nav-menu a {
+                    text-decoration: none;
+                    color: #333;
+                    transition: color 0.2s;
+                    white-space: nowrap;
+                }
+
+                .nav-menu a:hover {
+                    color: #000;
+                    text-decoration: underline;
+                    text-underline-offset: 4px;
+                }
+
+                /* search bar */
+                .search-bar {
+                    display: flex;
+                    align-items: center;
+                    background: #f5f5f5;
+                    border-radius: 40px;
+                    padding: 0.4rem 0.4rem 0.4rem 1.2rem;
+                    border: 1px solid #e0e0e0;
+                    transition: background 0.2s, border-color 0.2s;
+                }
+
+                .search-bar:focus-within {
+                    background: #fff;
+                    border-color: #aaa;
+                }
+
+                .search-bar input {
+                    border: none;
+                    background: transparent;
+                    padding: 0.5rem 0.5rem 0.5rem 0;
+                    font-size: 0.9rem;
+                    width: 200px;
+                    outline: none;
+                    font-family: inherit;
+                }
+
+                .search-bar button {
+                    background: #1e1e1e;
+                    border: none;
+                    border-radius: 40px;
+                    width: 36px;
+                    height: 36px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    cursor: pointer;
+                    transition: background 0.2s;
+                }
+
+                .search-bar button:hover {
+                    background: #3a3a3a;
+                }
+
+                /* ---------- BREADCRUMB ---------- */
+                .breadcrumb {
+                    font-size: 0.85rem;
+                    color: #666;
+                    margin-bottom: 2rem;
+                    padding: 0.25rem 0;
+                }
+
+                .breadcrumb a {
+                    color: #666;
+                    text-decoration: none;
+                    transition: color 0.2s;
+                }
+
+                .breadcrumb a:hover {
+                    color: #000;
+                    text-decoration: underline;
+                }
+
+                .breadcrumb .sep {
+                    margin: 0 0.6rem;
+                    color: #b0b0b0;
+                }
+
+                .breadcrumb .current {
+                    color: #1e1e1e;
+                    font-weight: 500;
+                }
+
+                /* ---------- PRODUCT LAYOUT ---------- */
+                .product-page {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 3.5rem;
+                    align-items: start;
+                    margin: 0 0 4rem;
+                }
+
+                /* left side – image container */
+                .product-image-container {
+                    background-color: #f9f9f9;
+                    border-radius: 24px;
+                    padding: 2rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    aspect-ratio: 1 / 1;
+                    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+                    border: 1px solid #f0f0f0;
+                }
+
+                .product-image-container img {
+                    max-width: 100%;
+                    height: auto;
+                    display: block;
+                    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.08));
+                    transition: transform 0.2s;
+                }
+
+                .product-image-container img:hover {
+                    transform: scale(1.02);
+                }
+
+                /* right side – product info */
+                .product-info {
+                    padding-top: 0.5rem;
+                }
+
+                .product-category {
+                    font-size: 0.85rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    color: #777;
+                    font-weight: 500;
+                    margin-bottom: 0.5rem;
+                }
+
+                .product-name {
+                    font-size: 2.2rem;
+                    font-weight: 700;
+                    line-height: 1.2;
+                    margin-bottom: 0.5rem;
+                    color: #111;
+                }
+
+                .product-price {
+                    font-size: 1.8rem;
+                    font-weight: 600;
+                    letter-spacing: -0.02em;
+                    color: #1e1e1e;
+                    margin: 0.5rem 0 0.75rem;
+                }
+
+                .product-price .currency {
+                    font-size: 1.2rem;
+                    font-weight: 400;
+                    color: #555;
+                    margin-right: 2px;
+                }
+
+                /* rating row */
+                .rating {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    margin-bottom: 1rem;
+                    font-size: 0.95rem;
+                    color: #444;
+                }
+
+                .stars {
+                    color: #f5b342;
+                    letter-spacing: 2px;
+                    font-size: 0.9rem;
+                }
+
+                .review-count {
+                    color: #777;
+                    font-size: 0.9rem;
+                }
+
+                /* availability */
+                .availability {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.6rem;
+                    font-size: 0.95rem;
+                    margin-bottom: 1.5rem;
+                    color: #2b7a4b;
+                    font-weight: 500;
+                }
+
+                .availability i {
+                    font-size: 1rem;
+                }
+
+                .in-stock-dot {
+                    width: 10px;
+                    height: 10px;
+                    background: #2b7a4b;
+                    border-radius: 50%;
+                    display: inline-block;
+                    margin-right: 4px;
+                }
+
+                /* description */
+                .description {
+                    color: #3e3e3e;
+                    font-size: 1rem;
+                    line-height: 1.6;
+                    margin-bottom: 2rem;
+                    border-top: 1px solid #ececec;
+                    padding-top: 1.25rem;
+                }
+
+                .description p {
+                    margin-bottom: 1rem;
+                }
+
+                .description ul {
+                    list-style: none;
+                    margin-top: 0.75rem;
+                }
+
+                .description li {
+                    display: flex;
+                    align-items: baseline;
+                    gap: 0.6rem;
+                    margin-bottom: 0.4rem;
+                    color: #2e2e2e;
+                }
+
+                .description li i {
+                    color: #1e1e1e;
+                    font-size: 0.8rem;
+                    width: 16px;
+                    text-align: center;
+                }
+
+                /* size selection */
+                .size-section {
+                    margin: 1.5rem 0 2rem;
+                }
+
+                .size-label {
+                    font-weight: 600;
+                    font-size: 0.95rem;
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 0.8rem;
+                }
+
+                .size-label span:last-child {
+                    font-weight: 400;
+                    color: #777;
+                    font-size: 0.85rem;
+                    text-decoration: underline;
+                    cursor: default;
+                }
+
+                .size-options {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 0.75rem;
+                }
+
+                .size-btn {
+                    background: #fff;
+                    border: 1.5px solid #e2e2e2;
+                    padding: 0.6rem 1.2rem;
+                    border-radius: 40px;
+                    font-weight: 500;
+                    font-size: 0.9rem;
+                    color: #222;
+                    cursor: pointer;
+                    transition: all 0.15s;
+                    min-width: 60px;
+                    text-align: center;
+                    font-family: inherit;
+                }
+
+                .size-btn:hover {
+                    border-color: #1e1e1e;
+                    background: #f7f7f7;
+                }
+
+                .size-btn.selected {
+                    border-color: #1e1e1e;
+                    background: #1e1e1e;
+                    color: white;
+                }
+
+                .size-btn.disabled {
+                    opacity: 0.4;
+                    cursor: not-allowed;
+                    border-color: #ddd;
+                    background: #f5f5f5;
+                    color: #999;
+                    text-decoration: line-through;
+                }
+
+                /* add to cart */
+                .add-to-cart-btn {
+                    background: #1e1e1e;
+                    color: white;
+                    border: none;
+                    border-radius: 60px;
+                    padding: 1rem 2rem;
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.8rem;
+                    cursor: pointer;
+                    transition: background 0.2s, transform 0.1s;
+                    margin-top: 0.5rem;
+                    font-family: inherit;
+                    letter-spacing: -0.01em;
+                }
+
+                .add-to-cart-btn i {
+                    font-size: 1.1rem;
+                }
+
+                .add-to-cart-btn:hover {
+                    background: #2d2d2d;
+                }
+
+                .add-to-cart-btn:active {
+                    transform: scale(0.98);
+                }
+
+                /* small note under button */
+                .delivery-note {
+                    font-size: 0.8rem;
+                    color: #777;
+                    text-align: center;
+                    margin-top: 1rem;
+                }
+
+                /* ---------- RESPONSIVE ---------- */
+                @media (max-width: 900px) {
+                    .product-page {
+                        grid-template-columns: 1fr;
+                        gap: 2rem;
+                    }
+
+                    .header {
+                        flex-direction: column;
+                        align-items: stretch;
+                    }
+
+                    .nav-menu {
+                        justify-content: center;
+                        flex-wrap: wrap;
+                        gap: 1.2rem;
+                    }
+
+                    .search-bar {
+                        width: 100%;
+                    }
+
+                    .search-bar input {
+                        width: 100%;
+                    }
+
+                    .logo-area {
+                        justify-content: center;
+                    }
+
+                    body {
+                        padding: 0 1rem;
+                    }
+                }
+
+                @media (max-width: 480px) {
+                    .product-name {
+                        font-size: 1.8rem;
+                    }
+
+                    .product-price {
+                        font-size: 1.6rem;
+                    }
+
+                    .size-options {
+                        gap: 0.5rem;
+                    }
+
+                    .size-btn {
+                        padding: 0.5rem 0.9rem;
+                        font-size: 0.85rem;
+                        min-width: 50px;
+                    }
+                }
+            </style>
+    </head>
+
+    <body>
+        <!-- HEADER with logo, nav, search -->
+            <header class="header">
+                <div class="logo-area">
+                    <div class="logo-icon"><i class="fas fa-shoe-prints" style="font-size: 1.8rem; color: #1e1e1e;"></i>
+                    </div>
+                    <div class="logo-text">StepStyle <span>Shoes</span></div>
+                </div>
+                <nav class="nav-menu"><a href="#">Men</a><a href="#">Women</a><a href="#">New Arrivals</a><a
+                        href="#">Sale</a></nav>
+                <div class="search-bar"><input type="text" placeholder="Search shoes..."><button type="submit"
+                        aria-label="Search"><i class="fas fa-search"></i></button></div>
+            </header>
+            <!-- BREADCRUMB navigation -->
+                <div class="breadcrumb"><a href="#">Home</a><span class="sep">/</span><a href="#">Shoes</a><span
+                        class="sep">/</span><a href="#">Running</a><span class="sep">/</span><span
+                        class="current">AeroStride Elite</span></div>
+                <!-- MAIN PRODUCT SECTION -->
+                    <div class="product-page">
+                        <!-- LEFT: large product image inside clean container -->
+                            <div class="product-image-container">
+                                <!-- Shoe illustration – clean vector style with drop shadow, using a detailed inline
+                                    SVG to represent a running shoe --><svg width="340" height="340"
+                                        viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                                        aria-label="StepStyle AeroStride Elite running shoe">
+                                        <!-- Sole -->
+                                            <path
+                                                d="M70 215 C60 205, 58 195, 70 185 L110 170 L280 155 C310 152, 340 165, 345 190 C350 215, 320 228, 290 228 L140 228 C105 228, 80 225, 70 215 Z"
+                                                fill="#2d2d2d" />
+                                            <path
+                                                d="M72 210 C65 202, 66 192, 78 184 L116 170 L280 156 C308 153, 332 165, 336 188 C340 210, 315 222, 288 222 L142 222 C110 222, 82 218, 72 210 Z"
+                                                fill="#3e3e3e" />
+                                            <!-- Midsole (white) -->
+                                                <path
+                                                    d="M70 185 C60 178, 58 168, 70 160 L110 148 L280 135 C310 132, 340 145, 345 170 C350 195, 320 205, 290 205 L140 205 C105 205, 80 198, 70 185 Z"
+                                                    fill="#f0f0f0" stroke="#d4d4d4" stroke-width="1.5" />
+                                                <!-- Upper body – main shoe shape -->
+                                                    <path
+                                                        d="M78 160 C70 150, 70 135, 85 125 L130 105 C150 97, 170 95, 190 98 L250 108 C275 115, 295 130, 300 155 L300 170 C300 185, 285 195, 270 195 L120 195 C95 195, 82 180, 78 160 Z"
+                                                        fill="#1e1e1e" />
+                                                    <!-- Toe cap (dark grey) -->
+                                                        <path
+                                                            d="M260 130 C275 138, 288 150, 290 165 L290 175 C288 185, 278 190, 265 190 L250 188 L235 145 L260 130 Z"
+                                                            fill="#333333" />
+                                                        <!-- Heel counter -->
+                                                            <path
+                                                                d="M82 148 C76 138, 78 126, 90 118 L110 108 L122 122 L106 148 L82 148 Z"
+                                                                fill="#222222" />
+                                                            <!-- Lace area / eyelets -->
+                                                                <path
+                                                                    d="M175 105 L190 100 L210 104 L230 112 L245 122 L235 132 L215 122 L195 114 L178 115 L168 122 L160 135 L152 128 L165 112 L175 105 Z"
+                                                                    fill="#4a4a4a" />
+                                                                <circle cx="195" cy="112" r="4" fill="#b0b0b0" />
+                                                                <circle cx="213" cy="118" r="4" fill="#b0b0b0" />
+                                                                <circle cx="229" cy="126" r="4" fill="#b0b0b0" />
+                                                                <circle cx="241" cy="136" r="4" fill="#b0b0b0" />
+                                                                <circle cx="180" cy="118" r="3" fill="#b0b0b0" />
+                                                                <!-- Laces (white paths) -->
+                                                                    <path d="M188 108 L200 118 L215 112" stroke="white"
+                                                                        stroke-width="2.5" stroke-linecap="round"
+                                                                        fill="none" />
+                                                                    <path d="M203 116 L218 125 L232 118" stroke="white"
+                                                                        stroke-width="2.5" stroke-linecap="round"
+                                                                        fill="none" />
+                                                                    <path d="M218 124 L232 133 L243 127" stroke="white"
+                                                                        stroke-width="2.5" stroke-linecap="round"
+                                                                        fill="none" />
+                                                                    <!-- Brand accent swoosh -->
+                                                                        <path
+                                                                            d="M150 165 C170 158, 220 140, 270 148 C285 150, 295 156, 296 163 C297 170, 288 175, 275 175 C250 175, 200 168, 150 178 L150 165 Z"
+                                                                            fill="#d22e2e" opacity="0.9" />
+                                                                        <!-- Small logo mark -->
+                                                                            <circle cx="280" cy="160" r="6"
+                                                                                fill="#1e1e1e" stroke="white"
+                                                                                stroke-width="1.5" /><text x="277"
+                                                                                y="164" font-size="8" fill="white"
+                                                                                font-weight="bold"
+                                                                                font-family="Arial">S</text>
+                                    </svg>
+                            </div>
+                            <!-- RIGHT: product information -->
+                                <div class="product-info">
+                                    <div class="product-category">Running / Performance</div>
+                                    <h1 class="product-name">AeroStride Elite</h1>
+                                    <!-- price -->
+                                        <div class="product-price"><span class="currency">$</span>189.99</div>
+                                        <!-- rating -->
+                                            <div class="rating"><span class="stars">★★★★★</span><span
+                                                    class="review-count">4.8 · 126 reviews</span></div>
+                                            <!-- availability -->
+                                                <div class="availability"><span class="in-stock-dot"></span><i
+                                                        class="fas fa-check-circle"
+                                                        style="color: #2b7a4b; font-size: 1rem;"></i><span>In stock –
+                                                        ships within 24h</span></div>
+                                                <!-- detailed description -->
+                                                    <div class="description">
+                                                        <p>The AeroStride Elite is engineered for runners who demand
+                                                            lightweight speed and responsive cushioning. A seamless knit
+                                                            upper wraps your foot in breathable support,
+                                                            while the carbon-infused plate delivers explosive energy
+                                                            return.</p>
+                                                        <ul>
+                                                            <li><i class="fas fa-feather-alt"></i>8.2 oz (men's size 9)
+                                                            </li>
+                                                            <li><i class="fas fa-wind"></i> Aerodynamic heel counter
+                                                            </li>
+                                                            <li><i class="fas fa-shoe-prints"></i> Reactive foam midsole
+                                                                with 32mm stack</li>
+                                                            <li><i class="fas fa-recycle"></i> Recycled materials in
+                                                                upper & laces</li>
+                                                        </ul>
+                                                        <p style="margin-top: 0.8rem;">Perfect for daily training, tempo
+                                                            runs, and race day. The StepStyle signature fit provides a
+                                                            secure midfoot lockdown without pressure points.</p>
+                                                    </div>
+                                                    <!-- size selection -->
+                                                        <div class="size-section">
+                                                            <div class="size-label"> <span>Select size (US)</span>
+                                                                <span>Size guide</span>
+                                                            </div>
+                                                            <div class="size-options"> <button class="size-btn"
+                                                                    data-size="7">7</button> <button class="size-btn"
+                                                                    data-size="7.5">7.5</button> <button
+                                                                    class="size-btn" data-size="8">8</button> <button
+                                                                    class="size-btn selected"
+                                                                    data-size="8.5">8.5</button> <button
+                                                                    class="size-btn" data-size="9">9</button> <button
+                                                                    class="size-btn" data-size="9.5">9.5</button>
+                                                                <button class="size-btn" data-size="10">10</button>
+                                                                <button class="size-btn disabled" data-size="10.5"
+                                                                    disabled>10.5</button> <button
+                                                                    class="size-btn disabled" data-size="11"
+                                                                    disabled>11</button>
+                                                            </div>
+                                                        </div>
+                                                        <!-- add to cart button --> <button class="add-to-cart-btn"
+                                                                id="addToCartBtn"> <i class="fas fa-shopping-bag"></i>
+                                                                Add to Cart </button>
+                                                            <div class="delivery-note"> <i class="fas fa-truck"></i>
+                                                                Free shipping & 30-day returns </div>
+                                </div>
+                    </div>
+                    <!-- small script to handle size selection & button feedback (keeping functionality) -->
+                        <script> (function () {
+                                // size selection logic
+                                const sizeButtons = document.querySelectorAll('.size-btn:not(.disabled)');
+
+                                sizeButtons.forEach(btn => {
+                                    btn.addEventListener('click', function (e) {
+                                        // remove selected class from all size buttons
+                                        sizeButtons.forEach(b => b.classList.remove('selected'));
+                                        // add selected to clicked one
+                                        this.classList.add('selected');
+                                    });
+                                });
+
+                                // add to cart button feedback
+                                const cartBtn = document.getElementById('addToCartBtn');
+
+                                cartBtn.addEventListener('click', function () {
+                                    // find selected size
+                                    const selectedSize = document.querySelector('.size-btn.selected');
+                                    const sizeText = selectedSize ? selectedSize.getAttribute('data-size') : '8.5';
+                                    // show a temporary confirmation — maintain existing functionality
+                                    const originalText = cartBtn.innerHTML;
+
+                                    cartBtn.innerHTML = `<i class="fas fa-check-circle" ></i> Added (size ${sizeText})`;
+                                    cartBtn.style.background = '#2b7a4b';
+
+                                    setTimeout(() => {
+                                        cartBtn.innerHTML = originalText;
+                                        cartBtn.style.background = '#1e1e1e';
+                                    }
+
+                                        , 2000);
+                                });
+
+                                // prevent disabled buttons from being clicked (already disabled attribute)
+                                // but also add visual feedback
+                            })();
+                        </script>
+    </body>
+
+    </html>
